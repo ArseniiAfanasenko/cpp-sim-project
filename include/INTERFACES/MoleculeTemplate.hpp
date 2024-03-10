@@ -5,7 +5,9 @@
 class MoleculeTemplate {
   public:
     virtual double GetWeight() = 0;
-    virtual double GetRadius() = 0;
-    virtual sf::Vector2<double> GetCoordinates() = 0;
+    virtual float GetRadius() = 0;
+    virtual sf::Vector2f GetCoordinates() = 0;
     virtual ~MoleculeTemplate() = 0;
 };
+
+inline MoleculeTemplate::~MoleculeTemplate() {};
