@@ -9,14 +9,24 @@ class StandardMolecule : public CapableMolecule {
     double GetWeight() override { return weight; }
     float GetRadius() override { return radius; }
     sf::Vector2f GetCoordinates() override { return center; }
+    sf::Vector2f GetVelocity() override { return velocity; }
+    sf::Vector2f GetAcceleration() override { return acceleration; }
 
-    virtual void Move(const std::vector<MoleculeTemplate*>& others,
-                      const sf::RectangleShape& borders,
-                      double deltaTime) override;
+    void SetWeight(double new_weight) override { weight = new_weight; };
+    void SetRadius(float new_radius) override { radius = new_radius; };
+    void SetCoordinates(const sf::Vector2f& other) override { center = other; };
+    void SetVelocity(const sf::Vector2f& other) override { velocity = other; };
+    void SetAcceleration(const sf::Vector2f& other) override { acceleration = other; };
+
+    virtual void Move(size_t index, float deltaTime,
+                      const std::vector<MoleculeTemplate*>& others,
+                      const sf::RectangleShape& borders) override;
     virtual void Draw(sf::RenderWindow& window) override;
 
   protected:
     sf::Vector2f center;
     float radius;
     double weight;
+    sf::Vector2f velocity = sf::Vector2f(10, 10);
+    sf::Vector2f acceleration = sf::Vector2f(0, 0);
 };

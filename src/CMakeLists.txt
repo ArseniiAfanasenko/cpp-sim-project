@@ -6,7 +6,7 @@ find_package(SFML REQUIRED COMPONENTS window graphics system)
 
 set(SFML_STATIC_LIBRARIES TRUE)
 
-set(SRC_LIST standart_molecule.cpp draw.cpp preprocessing.cpp main.cpp)
+set(SRC_LIST standard_molecule.cpp simulation_step.cpp draw.cpp preprocessing.cpp collision_handler.cpp main.cpp)
 
 set(CMAKE_RUNTIME_OUTPUT_DIRECTORY "${CMAKE_SOURCE_DIR}//bin")
 add_executable("moleculas" ${SRC_LIST})
