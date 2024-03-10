@@ -1,11 +1,11 @@
 #pragma once
 
-#include "INTERFACES/Vector2_Adapter.hpp"
+#include <SFML/System/Vector2.hpp>
 
 class MoleculeTemplate {
   public:
     virtual double GetWeight() = 0;
     virtual double GetRadius() = 0;
-    virtual Vector2_Adapter GetCoordinates() = 0;
+    virtual sf::Vector2<double> GetCoordinates() = 0;
     virtual ~MoleculeTemplate() = 0;
 };
