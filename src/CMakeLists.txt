@@ -13,4 +13,4 @@ add_executable("moleculas" ${SRC_LIST})
 
 target_link_libraries(moleculas sfml-system sfml-window sfml-graphics sfml-network)
 
-set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -Wall -Wextra -Wpedantic -g3")
+set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} --std=c++20 -Wall -Wextra -Wpedantic -g3")
