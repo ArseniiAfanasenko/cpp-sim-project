@@ -10,7 +10,9 @@
 
 struct Engine {
   public:
-    Engine();
+    static constexpr float cEpsilon = 1e-5;
+
+    Engine(uint num_molecules);
 
     float deltaTime;
     sf::RenderWindow window;
@@ -18,6 +20,7 @@ struct Engine {
     std::vector<std::shared_ptr<MoleculeTemplate>> molecules;
 
     void HandleBoxCollision(size_t index);
+    bool IsColliding(size_t index1, size_t index2);
     
     void MainUpdateLoop();
 

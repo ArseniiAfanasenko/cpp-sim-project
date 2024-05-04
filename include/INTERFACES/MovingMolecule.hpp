@@ -13,6 +13,7 @@ class MovingMolecule : public MoleculeTemplate {
     virtual void SetVelocity(const sf::Vector2f& other) = 0;
     virtual void SetAcceleration(const sf::Vector2f& other) = 0;
     virtual void Move(size_t index, Engine& engine) = 0;
+    virtual void OnCollision(size_t this_index, size_t other_index, Engine& engine) = 0;
     virtual ~MovingMolecule() = 0;
 };
 

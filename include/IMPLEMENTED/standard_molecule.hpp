@@ -23,7 +23,10 @@ class StandardMolecule : public CapableMolecule {
     void SetAcceleration(const sf::Vector2f& other) override { acceleration = other; };
 
     virtual void Move(size_t index, Engine& engine) override;
+    virtual void OnCollision(size_t, size_t other_index, Engine& engine) override;
     virtual void Draw(Engine& engine) override;
+
+    virtual void UpdateState() override;
 
   protected:
     sf::Vector2f center;
@@ -31,6 +34,11 @@ class StandardMolecule : public CapableMolecule {
     double weight;
     sf::Vector2f velocity = sf::Vector2f(10, 10);
     sf::Vector2f acceleration = sf::Vector2f(0, 0);
+    
+    sf::Vector2f new_velocity;
+    bool is_state_changed = false;
+
     void standard_draw(Engine& engine, sf::Color color = sf::Color::Green);
     void standard_move(size_t index, Engine& engine);
+    void standard_collision(size_t other_index, Engine& engine);
 };

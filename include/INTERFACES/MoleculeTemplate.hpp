@@ -11,6 +11,7 @@ struct MoleculeTemplate {
     virtual void SetCoordinates(const sf::Vector2f& other) = 0;
     virtual void SetWeight(double new_weight) = 0;
     virtual void SetRadius(float new_radius) = 0;
+    virtual void UpdateState() = 0;
 
     virtual ~MoleculeTemplate() = 0;
 };

@@ -55,8 +55,8 @@ std::vector<std::shared_ptr<MoleculeTemplate>> SetupMolecules(uint num_molecules
   return molecules;
 }
 
-Engine::Engine()
+Engine::Engine(uint num_molecules)
   : deltaTime(1.f / 60),
     window(sf::VideoMode(1280, 720), "Simulation"),
     box(CreateBox()),
-    molecules(SetupMolecules(25)) {}
+    molecules(SetupMolecules(num_molecules)) {}

@@ -13,9 +13,22 @@ void Engine::SimulationStep() {
   std::shared_ptr<MovingMolecule> to_move;
   for (size_t i = 0; i < molecules.size(); ++i) {
     to_move = std::dynamic_pointer_cast<MovingMolecule>(molecules[i]);
-    if (to_move != nullptr) {
-      to_move->Move(i, *this);
+    if (to_move == nullptr) continue;
+    // optimize a little?
+    for (size_t j = 0; j < molecules.size(); ++j) {
+      if (i == j) continue;
+      if (IsColliding(i, j)) {
+        to_move->OnCollision(i, j, *this);
+      }
     }
+    to_move->Move(i, *this);
+  }
+
+  for (size_t i = 0; i < molecules.size(); ++i) {
+    to_move = std::dynamic_pointer_cast<MovingMolecule>(molecules[i]);
+    if (to_move == nullptr) continue;
+    to_move->UpdateState();
+    to_move->Move(i, *this);
   }
 }
 
