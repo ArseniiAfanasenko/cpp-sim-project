@@ -1,3 +1,4 @@
+#include <iostream>
 #include <memory>
 #include <vector>
 #include <cmath>
@@ -18,10 +19,10 @@ sf::RectangleShape CreateBox() {
   return box;
 }
 
-float calculate_offseted(uint row, uint num, float center) {
+float calculate_offseted(uint row, float center) {
   static const float default_molecule_size = 12.5;
   static const float spacing = 30;
-  return center - default_molecule_size * (row >> 1) - (num - 1) * 0.5 * spacing;
+  return center - default_molecule_size * (row >> 1) - (row - 1) * 0.5 * spacing;
 }
 
 std::vector<std::shared_ptr<MoleculeTemplate>> SetupMolecules(uint num_molecules) {
@@ -31,14 +32,17 @@ std::vector<std::shared_ptr<MoleculeTemplate>> SetupMolecules(uint num_molecules
   std::vector<std::shared_ptr<MoleculeTemplate>> molecules(num_molecules);
 
   uint row = ceil(sqrt(num_molecules));
-  float center_x = 500;
-  float center_y = 500;
-  float leftest_coord = calculate_offseted(row, num_molecules, center_x);
-  float highest_coord = calculate_offseted(row, num_molecules, center_y);
+  float center_x = 640;
+  float center_y = 360;
+  float leftest_coord = calculate_offseted(row, center_x);
+  float highest_coord = calculate_offseted(row, center_y);
 
   uint in_row = -1;
   uint row_ind = 0;
   for (size_t i = 0; i < num_molecules; ++i) {
+    if (i == 0) {
+      std::cerr << row << ' ' << leftest_coord << ' ' << highest_coord << '\n';
+    }
     row_ind += (in_row + 1) / row;
     in_row = (in_row + 1) % row;
     molecules[i]
@@ -55,4 +59,4 @@ Engine::Engine()
   : deltaTime(1.f / 60),
     window(sf::VideoMode(1280, 720), "Simulation"),
     box(CreateBox()),
-    molecules(SetupMolecules(21)) {}
+    molecules(SetupMolecules(25)) {}
