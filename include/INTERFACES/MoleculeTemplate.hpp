@@ -2,7 +2,7 @@
 
 #include <SFML/System/Vector2.hpp>
 
-class MoleculeTemplate {
+struct MoleculeTemplate {
   public:
     virtual double GetWeight() = 0;
     virtual float GetRadius() = 0;

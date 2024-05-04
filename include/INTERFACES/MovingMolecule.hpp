@@ -1,9 +1,10 @@
 #pragma once
 
-#include <INTERFACES/MoleculeTemplate.hpp>
 #include <SFML/Graphics/RectangleShape.hpp>
 #include <SFML/System/Vector2.hpp>
-#include <vector>
+
+#include <INTERFACES/MoleculeTemplate.hpp>
+#include <IMPLEMENTED/engine.hpp>
 
 class MovingMolecule : public MoleculeTemplate {
   public:
@@ -11,9 +12,7 @@ class MovingMolecule : public MoleculeTemplate {
     virtual sf::Vector2f GetAcceleration() = 0;
     virtual void SetVelocity(const sf::Vector2f& other) = 0;
     virtual void SetAcceleration(const sf::Vector2f& other) = 0;
-    virtual void Move(size_t index, float deltaTime,
-                      const std::vector<MoleculeTemplate*>& others,
-                      const sf::RectangleShape& borders) = 0;
+    virtual void Move(size_t index, Engine& engine) = 0;
     virtual ~MovingMolecule() = 0;
 };
 

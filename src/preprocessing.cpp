@@ -1,3 +1,4 @@
+#include <INTERFACES/CapableMolecule.hpp>
 #include <INTERFACES/DrawableMolecule.hpp>
 #include <SFML/Graphics/Color.hpp>
 #include <SFML/Graphics/RectangleShape.hpp>
@@ -5,6 +6,7 @@
 #include <INTERFACES/MoleculeTemplate.hpp>
 #include <IMPLEMENTED/preprocessing.hpp>
 #include <IMPLEMENTED/standard_molecule.hpp>
+#include <memory>
 #include <vector>
 
 sf::RectangleShape CreateBox() {
@@ -16,12 +18,19 @@ sf::RectangleShape CreateBox() {
   return box;
 }
 
-std::vector<MoleculeTemplate*> SetupMolecules(uint num_molecules) {
-  std::vector<MoleculeTemplate*> molecules(num_molecules);
+std::vector<std::shared_ptr<MoleculeTemplate>> SetupMolecules(uint num_molecules) {
+  std::vector<std::shared_ptr<MoleculeTemplate>> molecules(num_molecules);
 
   for (size_t i = 0; i < num_molecules; ++i) {
-    molecules[i] = dynamic_cast<DrawableMolecule*>(new StandardMolecule(sf::Vector2f(500, 500)));
+    molecules[i]
+        = std::static_pointer_cast<DrawableMolecule>(std::make_shared<StandardMolecule>(sf::Vector2f(500, 500)));
   }
 
   return molecules;
 }
+
+Engine::Engine()
+  : deltaTime(1.f / 60),
+    window(sf::VideoMode(1280, 720), "Simulation"),
+    box(CreateBox()),
+    molecules(SetupMolecules(1)) {}

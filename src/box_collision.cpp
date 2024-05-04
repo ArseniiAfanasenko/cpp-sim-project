@@ -1,9 +1,9 @@
-#include <IMPLEMENTED/collision_handler.hpp>
-#include <INTERFACES/MovingMolecule.hpp>
 #include <SFML/Graphics/RectangleShape.hpp>
 #include <SFML/Graphics/Transform.hpp>
 #include <SFML/System/Vector2.hpp>
-#include <cstdint>
+
+#include <IMPLEMENTED/engine.hpp>
+#include <INTERFACES/MovingMolecule.hpp>
 
 sf::Vector2f GetRelativePoint(const sf::RectangleShape& box, uint8_t index) {
   sf::Vector2f result;
@@ -12,10 +12,14 @@ sf::Vector2f GetRelativePoint(const sf::RectangleShape& box, uint8_t index) {
   return result;
 }
 
-void HandleBoxCollision(size_t index,
-                        const std::vector<MoleculeTemplate*>& others,
-                        const sf::RectangleShape& box) {
-  MovingMolecule* molecule = dynamic_cast<MovingMolecule*>(others[index]);
+void Engine::HandleBoxCollision(size_t index) {
+  std::shared_ptr<MovingMolecule> molecule
+      = dynamic_pointer_cast<MovingMolecule>(molecules[index]);
+
+  if (molecule == nullptr) {
+    return;
+  }
+
   sf::Vector2f velocity = molecule->GetVelocity();
 
   // 0 1

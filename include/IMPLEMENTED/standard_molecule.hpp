@@ -1,5 +1,8 @@
-#include <INTERFACES/CapableMolecule.hpp>
+#pragma once
+
 #include <SFML/System/Vector2.hpp>
+
+#include <INTERFACES/CapableMolecule.hpp>
 
 class StandardMolecule : public CapableMolecule {
   public:
@@ -18,10 +21,8 @@ class StandardMolecule : public CapableMolecule {
     void SetVelocity(const sf::Vector2f& other) override { velocity = other; };
     void SetAcceleration(const sf::Vector2f& other) override { acceleration = other; };
 
-    virtual void Move(size_t index, float deltaTime,
-                      const std::vector<MoleculeTemplate*>& others,
-                      const sf::RectangleShape& borders) override;
-    virtual void Draw(sf::RenderWindow& window) override;
+    virtual void Move(size_t index, Engine& engine) override;
+    virtual void Draw(Engine& engine) override;
 
   protected:
     sf::Vector2f center;
