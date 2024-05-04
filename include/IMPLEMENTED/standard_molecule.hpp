@@ -1,5 +1,6 @@
 #pragma once
 
+#include <SFML/Graphics/Color.hpp>
 #include <SFML/System/Vector2.hpp>
 
 #include <INTERFACES/CapableMolecule.hpp>
@@ -30,4 +31,6 @@ class StandardMolecule : public CapableMolecule {
     double weight;
     sf::Vector2f velocity = sf::Vector2f(10, 10);
     sf::Vector2f acceleration = sf::Vector2f(0, 0);
+    void standard_draw(Engine& engine, sf::Color color = sf::Color::Green);
+    void standard_move(size_t index, Engine& engine);
 };

@@ -1,13 +1,13 @@
-#include <INTERFACES/CapableMolecule.hpp>
-#include <INTERFACES/DrawableMolecule.hpp>
+#include <memory>
+#include <vector>
+#include <cmath>
+
 #include <SFML/Graphics/Color.hpp>
 #include <SFML/Graphics/RectangleShape.hpp>
 #include <SFML/System/Vector2.hpp>
-#include <INTERFACES/MoleculeTemplate.hpp>
+
 #include <IMPLEMENTED/preprocessing.hpp>
 #include <IMPLEMENTED/standard_molecule.hpp>
-#include <memory>
-#include <vector>
 
 sf::RectangleShape CreateBox() {
   sf::RectangleShape box(sf::Vector2f(1180, 620));
@@ -18,12 +18,34 @@ sf::RectangleShape CreateBox() {
   return box;
 }
 
+float calculate_offseted(uint row, uint num, float center) {
+  static const float default_molecule_size = 12.5;
+  static const float spacing = 30;
+  return center - default_molecule_size * (row >> 1) - (num - 1) * 0.5 * spacing;
+}
+
 std::vector<std::shared_ptr<MoleculeTemplate>> SetupMolecules(uint num_molecules) {
+  static const float default_molecule_size = 12.5;
+  static const float spacing = 30;
+  
   std::vector<std::shared_ptr<MoleculeTemplate>> molecules(num_molecules);
 
+  uint row = ceil(sqrt(num_molecules));
+  float center_x = 500;
+  float center_y = 500;
+  float leftest_coord = calculate_offseted(row, num_molecules, center_x);
+  float highest_coord = calculate_offseted(row, num_molecules, center_y);
+
+  uint in_row = -1;
+  uint row_ind = 0;
   for (size_t i = 0; i < num_molecules; ++i) {
+    row_ind += (in_row + 1) / row;
+    in_row = (in_row + 1) % row;
     molecules[i]
-        = std::static_pointer_cast<DrawableMolecule>(std::make_shared<StandardMolecule>(sf::Vector2f(500, 500)));
+        = std::static_pointer_cast<DrawableMolecule>(
+          std::make_shared<StandardMolecule>(
+          sf::Vector2f(leftest_coord + (default_molecule_size + spacing) * in_row,
+                       highest_coord + (default_molecule_size + spacing) * row_ind)));
   }
 
   return molecules;
@@ -33,4 +55,4 @@ Engine::Engine()
   : deltaTime(1.f / 60),
     window(sf::VideoMode(1280, 720), "Simulation"),
     box(CreateBox()),
-    molecules(SetupMolecules(1)) {}
+    molecules(SetupMolecules(21)) {}
