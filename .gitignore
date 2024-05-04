@@ -3,3 +3,7 @@ build
 output
 .cache
 bin
+lib
+include/SFML/
+share
+pkgconfig
