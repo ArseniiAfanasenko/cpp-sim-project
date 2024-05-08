@@ -21,7 +21,6 @@ void Engine::SimulationStep() {
         to_move->OnCollision(i, j, *this);
       }
     }
-    to_move->Move(i, *this);
   }
 
   for (size_t i = 0; i < molecules.size(); ++i) {
@@ -49,12 +48,14 @@ void Engine::MainUpdateLoop() {
       if (event.type == sf::Event::Closed) window.close();
     }
 
-    SimulationStep();
+    window.clear();
+
+    if (deltaTime != 0) {
+      SimulationStep();
+    }
 
     window.draw(box);
     DrawMolecules();
     window.display();
-
-    window.clear();
   }
 }

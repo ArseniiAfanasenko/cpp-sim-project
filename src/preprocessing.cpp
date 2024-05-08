@@ -1,4 +1,3 @@
-#include <iostream>
 #include <memory>
 #include <vector>
 #include <cmath>
@@ -40,9 +39,6 @@ std::vector<std::shared_ptr<MoleculeTemplate>> SetupMolecules(uint num_molecules
   uint in_row = -1;
   uint row_ind = 0;
   for (size_t i = 0; i < num_molecules; ++i) {
-    if (i == 0) {
-      std::cerr << row << ' ' << leftest_coord << ' ' << highest_coord << '\n';
-    }
     row_ind += (in_row + 1) / row;
     in_row = (in_row + 1) % row;
     molecules[i]

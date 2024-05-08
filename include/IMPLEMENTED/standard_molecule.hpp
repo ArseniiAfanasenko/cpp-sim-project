@@ -33,7 +33,7 @@ class StandardMolecule : public CapableMolecule {
     float radius;
     double weight;
     sf::Vector2f velocity = sf::Vector2f(10, 10);
-    sf::Vector2f acceleration = sf::Vector2f(0, 0);
+    sf::Vector2f acceleration = sf::Vector2f(0, 1);
     
     sf::Vector2f new_velocity;
     bool is_state_changed = false;

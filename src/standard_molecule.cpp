@@ -18,8 +18,8 @@ void StandardMolecule::standard_draw(Engine& engine, sf::Color color) {
 
 void StandardMolecule::standard_move(size_t index, Engine& engine) {
   velocity += acceleration * engine.deltaTime;
-  center += velocity * engine.deltaTime;
   engine.HandleBoxCollision(index);
+  center += velocity * engine.deltaTime;
 }
 
 void StandardMolecule::standard_collision(size_t other_index, Engine& engine) {
@@ -33,7 +33,7 @@ void StandardMolecule::standard_collision(size_t other_index, Engine& engine) {
   sf::Vector2f centers_diff = this->GetCoordinates() - other->GetCoordinates();
 
   // muh maths
-  new_velocity -= 0.95f * 2 * static_cast<float>(other->GetWeight() / (this->GetWeight() + other->GetWeight()) *
+  new_velocity -= 2 * static_cast<float>(other->GetWeight() / (this->GetWeight() + other->GetWeight()) *
             dot_product(this->GetVelocity() - other->GetVelocity(), centers_diff) /
             dot_product(centers_diff, centers_diff)) *
             centers_diff;
