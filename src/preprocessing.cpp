@@ -2,6 +2,7 @@
 #include <vector>
 #include <cmath>
 
+#include <SFML/Graphics/Font.hpp>
 #include <SFML/Graphics/Color.hpp>
 #include <SFML/Graphics/RectangleShape.hpp>
 #include <SFML/System/Vector2.hpp>
@@ -51,8 +52,22 @@ std::vector<std::shared_ptr<MoleculeTemplate>> SetupMolecules(uint num_molecules
   return molecules;
 }
 
+void Engine::SetupText() {
+  while (!font.loadFromFile("../assets/FreeSansBold.ttf")) {}
+  
+  controls_text.setFont(font);
+  controls_text.setString("Press SPACE to pause, W to change speed");
+  controls_text.setCharacterSize(24);
+  controls_text.setFillColor(sf::Color::White);
+  controls_text.setPosition(400.f, 680.f);
+}
+
 Engine::Engine(uint num_molecules)
   : deltaTime(1.f / 60),
     window(sf::VideoMode(1280, 720), "Simulation"),
     box(CreateBox()),
-    molecules(SetupMolecules(num_molecules)) {}
+    molecules(SetupMolecules(num_molecules)) {
+
+  SetupText();
+
+}

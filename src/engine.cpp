@@ -1,12 +1,15 @@
+
 #include <memory>
 
 #include <SFML/Graphics.hpp>
 #include <SFML/Graphics/RectangleShape.hpp>
+#include <SFML/Window/Event.hpp>
+#include <SFML/Window/Keyboard.hpp>
 
 #include <INTERFACES/MoleculeTemplate.hpp>
 #include <INTERFACES/MovingMolecule.hpp>
 #include <INTERFACES/DrawableMolecule.hpp>
-
+#include <IMPLEMENTED/state.hpp>
 #include <IMPLEMENTED/engine.hpp>
 
 void Engine::SimulationStep() {
@@ -45,16 +48,32 @@ void Engine::MainUpdateLoop() {
   while (window.isOpen()) {
     sf::Event event;
     while (window.pollEvent(event)) {
-      if (event.type == sf::Event::Closed) window.close();
+      if (event.type == sf::Event::Closed) {
+        window.close();
+      }
+      if (event.type == sf::Event::KeyReleased) {
+        switch (event.key.scancode) {
+        case sf::Keyboard::Scan::Space:
+          HandlePause();
+          break;
+        case sf::Keyboard::Scan::W:
+          HandleSpeedup();
+          break;
+        default:
+          break;
+        }
+      }
+    }
+
+    if (engine_state == State::Paused ||
+        engine_state == State::PausedAfterSpeedup) {
+      continue;
     }
 
     window.clear();
-
-    if (deltaTime != 0) {
-      SimulationStep();
-    }
-
+    SimulationStep();
     window.draw(box);
+    window.draw(controls_text);
     DrawMolecules();
     window.display();
   }
